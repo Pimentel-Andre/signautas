@@ -278,6 +278,17 @@ main:focus {
   object-fit: cover;
   object-position: 60% 100%;
 }
+.satelite {
+  /* órbita paralela ao horizonte: o centro do giro é o centro da Terra na imagem */
+  position: absolute;
+  left: 60%;
+  bottom: calc(var(--terra) + 84px);
+  z-index: -1;
+  width: 76px;
+  transform-origin: 50% 110vw;
+  opacity: 0;
+  pointer-events: none;
+}
 .logo {
   width: clamp(92px, min(10vw, 17svh), 136px);
   image-rendering: pixelated;
@@ -844,6 +855,9 @@ h3 {
   .menu[aria-expanded='true'] .menu-icone::after {
     translate: 0 -5px;
     rotate: -45deg;
+  }
+  .satelite {
+    display: none;
   }
   .topo nav {
     position: absolute;

@@ -21,6 +21,20 @@ html {
     translate: 0 28px;
   }
 }
+@keyframes orbitar {
+  0% {
+    rotate: -3deg;
+    opacity: 0;
+  }
+  6%,
+  92% {
+    opacity: 1;
+  }
+  100% {
+    rotate: 26deg;
+    opacity: 1;
+  }
+}
 @keyframes piscar {
   0%,
   60%,
@@ -49,6 +63,9 @@ html {
 }
 #inicio .acoes {
   animation-delay: 0.32s;
+}
+.satelite {
+  animation: orbitar 24s linear 1.6s infinite both;
 }
 
 /* Pontos que piscam e estrela cadente, criados em ceu.js */

@@ -14,7 +14,7 @@ HTML, CSS e JavaScript puros, sem etapa de build. Um push na branch `main` atual
 | `ceu.js` | Pontos que piscam e estrelas cadentes da capa |
 | `404.html` | Página de endereço não encontrado |
 
-Ao mudar um arquivo `.css`, `.js` ou `globo.json`, aumente o número em `?v=3` onde ele é citado, para o navegador buscar a versão nova.
+Ao mudar um arquivo `.css`, `.js` ou `globo.json`, aumente o número depois de `?v=` onde ele é citado, para o navegador buscar a versão nova.
 
 Dados do globo, em `assets/dados/globo.json`: Natural Earth (continentes) e IBGE (unidades da federação, malha 2025), simplificados. As coordenadas estão em centésimos de grau: longitude, latitude, longitude, latitude…
 Ícones do WhatsApp e do Instagram: Simple Icons, licença CC0.
