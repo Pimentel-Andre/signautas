@@ -1,0 +1,240 @@
+/* Carregado só com media="(prefers-reduced-motion: no-preference)" no index.html */
+
+:root {
+  --suave: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ---------- Capa: a Terra nasce e o texto sobe em sequência ---------- */
+
+@keyframes nascer {
+  from {
+    scale: 1.14;
+  }
+}
+@keyframes subir {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+  }
+}
+@keyframes flutuar {
+  to {
+    transform: translateY(-10px);
+  }
+}
+@keyframes orbitar {
+  0% {
+    rotate: -3deg;
+    opacity: 0;
+  }
+  6%,
+  92% {
+    opacity: 1;
+  }
+  100% {
+    rotate: 26deg;
+    opacity: 1;
+  }
+}
+
+.ceu {
+  transform-origin: 50% 100%;
+}
+#inicio .ceu {
+  animation: nascer 1.8s var(--suave) both;
+}
+#inicio .miolo > * {
+  animation: subir 0.8s var(--suave) both;
+}
+#inicio .logo {
+  animation:
+    subir 0.8s var(--suave) both,
+    flutuar 3.2s ease-in-out 0.8s infinite alternate;
+}
+#inicio .chamada {
+  animation-delay: 0.12s;
+}
+#inicio .rotulo {
+  animation-delay: 0.22s;
+}
+#inicio .acoes {
+  animation-delay: 0.32s;
+}
+.contato .logo {
+  animation: flutuar 3.2s ease-in-out infinite alternate;
+}
+.satelite {
+  animation: orbitar 24s linear 1.6s infinite both;
+}
+
+/* ---------- Entradas ao rolar ---------- */
+
+.com-animacao :is([data-surge], [data-surge-itens] > *):not(.visivel) {
+  opacity: 0;
+  translate: 0 32px;
+}
+.com-animacao :is([data-surge], [data-surge-itens] > *).visivel {
+  transition:
+    opacity 0.7s var(--suave) calc(var(--ordem, 0) * 90ms),
+    translate 0.7s var(--suave) calc(var(--ordem, 0) * 90ms),
+    background-color 0.2s,
+    box-shadow 0.2s,
+    transform 0.2s;
+}
+
+/* Fotos dos fundadores crescem a partir da base */
+.com-animacao .fundadores img {
+  scale: 0.9;
+  transform-origin: 50% 100%;
+  transition: scale 1s var(--suave) calc(var(--ordem, 0) * 90ms + 0.1s);
+}
+.com-animacao .fundadores .visivel img {
+  scale: 1;
+}
+
+/* A linha do tempo se desenha da esquerda para a direita */
+.com-animacao .linha-do-tempo::before {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.com-animacao .linha-do-tempo:has(.visivel)::before {
+  clip-path: inset(0);
+}
+.com-animacao .linha-do-tempo > .visivel {
+  transition-delay: calc(var(--ordem, 0) * 240ms + 0.1s);
+}
+
+/* A faixa colorida de cada tópico cresce */
+.com-animacao .topicos > * {
+  background-size: 0 4px;
+}
+.com-animacao .topicos > .visivel {
+  background-size: var(--faixa-largura) 4px;
+  transition:
+    opacity 0.7s var(--suave) calc(var(--ordem, 0) * 90ms),
+    translate 0.7s var(--suave) calc(var(--ordem, 0) * 90ms),
+    background-size 0.9s var(--suave) calc(var(--ordem, 0) * 90ms + 0.2s);
+}
+
+/* ---------- Respostas ao mouse e ao toque ---------- */
+
+.botao:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgb(2 8 30 / 0.4);
+}
+.botao:active {
+  transform: translateY(0) scale(0.98);
+}
+.botao.vazado:hover {
+  box-shadow: 0 10px 24px rgb(2 8 30 / 0.4);
+}
+
+.lista :is(b, strong),
+.lista a::after {
+  transition:
+    transform 0.3s var(--suave),
+    opacity 0.3s;
+}
+.lista a:is(:hover, :focus-visible) strong {
+  transform: translateX(10px);
+}
+.lista a:is(:hover, :focus-visible) b {
+  transform: scale(1.15);
+}
+
+.linha-do-tempo img {
+  transition: transform 0.35s var(--suave);
+}
+.linha-do-tempo li:hover img {
+  transform: translateY(-6px) scale(1.04);
+}
+
+.canais a {
+  transition:
+    color 0.2s,
+    transform 0.3s var(--suave);
+}
+.canais a:hover {
+  transform: translateX(8px);
+}
+
+.aviso:not(:empty) {
+  animation: subir 0.5s var(--suave) both;
+}
+
+/* ---------- Menu do celular ---------- */
+
+@media (max-width: 820px) {
+  .topo nav {
+    translate: 0 -12px;
+    transition:
+      opacity 0.25s,
+      translate 0.3s var(--suave),
+      visibility 0.25s;
+  }
+  .topo nav.aberto {
+    translate: 0;
+  }
+  .menu-icone::before,
+  .menu-icone::after {
+    transition:
+      translate 0.25s,
+      rotate 0.25s;
+  }
+}
+
+/* ---------- Efeitos ligados à rolagem, onde o navegador oferece ---------- */
+
+@supports (animation-timeline: view()) {
+  @keyframes progresso {
+    from {
+      scale: 0 1;
+    }
+  }
+  @keyframes afastar {
+    to {
+      translate: 0 14%;
+    }
+  }
+  @keyframes derivar {
+    from {
+      translate: 0 90px;
+    }
+    to {
+      translate: 0 -90px;
+    }
+  }
+
+  .topo::after {
+    scale: 1;
+    animation: progresso linear both;
+    animation-timeline: scroll(root);
+  }
+  #inicio .ceu {
+    animation:
+      nascer 1.8s var(--suave) both,
+      afastar linear both;
+    animation-timeline: auto, view();
+    animation-range:
+      normal,
+      exit 0% exit 100%;
+  }
+  @media (min-width: 821px) {
+    .numero {
+      animation: derivar linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+/* Na impressão, tudo aparece */
+@media print {
+  .com-animacao :is([data-surge], [data-surge-itens] > *) {
+    opacity: 1 !important;
+    translate: none !important;
+  }
+}
