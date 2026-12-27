@@ -380,12 +380,12 @@ h1 {
 .fundadores article {
   display: grid;
   grid-template-columns: minmax(120px, 43%) minmax(0, 1fr);
-  grid-template-rows: auto 1fr;
+  grid-template-rows: auto auto 1fr;
   column-gap: clamp(18px, 2.4vw, 32px);
   align-items: start;
 }
 .fundadores img {
-  grid-row: 1/3;
+  grid-row: 1/4;
   width: 100%;
 }
 .nome {
@@ -406,6 +406,36 @@ h3 {
   padding-top: 22px;
   background: var(--faixa) 0 0/66px 4px no-repeat;
   font-size: 16.5px;
+}
+.perfil {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  justify-self: start;
+  min-height: 44px;
+  margin-top: 18px;
+  padding: 0 18px 0 14px;
+  border-radius: 12px;
+  background: rgb(92 214 242/0.14);
+  box-shadow: inset 0 0 0 1px rgb(92 214 242/0.45);
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.perfil::before {
+  content: '';
+  width: 20px;
+  height: 20px;
+  background: currentColor;
+  -webkit-mask: var(--icone) center/contain no-repeat;
+  mask: var(--icone) center/contain no-repeat;
+}
+.perfil:hover {
+  background: var(--amarelo);
+  color: #071237;
 }
 
 /* linha do tempo */
@@ -683,8 +713,9 @@ h3 {
 }
 .canais {
   display: grid;
-  grid-template-columns: repeat(2, max-content);
-  gap: 20px clamp(32px, 7vw, 104px);
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  gap: 20px clamp(32px, 3.6vw, 72px);
   margin-top: 36px;
 }
 .canais a {
@@ -728,6 +759,9 @@ h3 {
 .instagram {
   --icone: url(assets/img/icone-instagram.svg);
 }
+.linkedin {
+  --icone: url(assets/img/icone-linkedin.svg);
+}
 .canais a:hover {
   color: var(--amarelo);
 }
@@ -768,6 +802,15 @@ h3 {
   text-underline-offset: 4px;
 }
 
+@media (max-width: 1300px) {
+  .canais {
+    grid-template-columns: repeat(2, auto);
+    column-gap: clamp(32px, 7vw, 104px);
+  }
+  .canais li:nth-child(3) {
+    grid-column: 1/-1; /* e-mail sozinho na linha: Instagram e LinkedIn ficam lado a lado */
+  }
+}
 @media (max-width: 1280px) {
   .ficha {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -924,7 +967,7 @@ h3 {
   }
   .fundadores article {
     grid-template-columns: 128px minmax(0, 1fr);
-    grid-template-rows: auto auto;
+    grid-template-rows: none;
   }
   .fundadores img {
     grid-row: 1;
@@ -933,7 +976,8 @@ h3 {
     padding-top: 0;
     align-self: center;
   }
-  .bio {
+  .bio,
+  .perfil {
     grid-column: 1/3;
   }
   .curso {
