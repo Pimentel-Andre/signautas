@@ -21,23 +21,14 @@ html {
     translate: 0 28px;
   }
 }
-@keyframes flutuar {
-  to {
-    transform: translateY(-10px);
-  }
-}
-@keyframes orbitar {
-  0% {
-    rotate: -3deg;
+@keyframes piscar {
+  0%,
+  60%,
+  100% {
     opacity: 0;
   }
-  6%,
-  92% {
-    opacity: 1;
-  }
-  100% {
-    rotate: 26deg;
-    opacity: 1;
+  80% {
+    opacity: 0.8;
   }
 }
 
@@ -47,13 +38,8 @@ html {
 #inicio .ceu {
   animation: nascer 1.8s var(--suave) both;
 }
-#inicio .miolo > * {
+#inicio .miolo > :not(.logo) {
   animation: subir 0.8s var(--suave) both;
-}
-#inicio .logo {
-  animation:
-    subir 0.8s var(--suave) both,
-    flutuar 3.2s ease-in-out 0.8s infinite alternate;
 }
 #inicio .chamada {
   animation-delay: 0.12s;
@@ -64,11 +50,35 @@ html {
 #inicio .acoes {
   animation-delay: 0.32s;
 }
-.contato .logo {
-  animation: flutuar 3.2s ease-in-out infinite alternate;
+
+/* Pontos que piscam e estrela cadente, criados em ceu.js */
+.estrelas {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
 }
-.satelite {
-  animation: orbitar 24s linear 1.6s infinite both;
+.estrelas > * {
+  position: absolute;
+  opacity: 0;
+}
+.estrelas i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #eaf8ff;
+  box-shadow: 0 0 6px 1px rgb(92 214 242 / 0.55);
+  animation: piscar 10s ease-in-out infinite;
+}
+.estrelas b {
+  /* a ponta brilhante, à direita, fica na posição sorteada */
+  left: -120px;
+  top: 0;
+  width: 120px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, #dff5ff);
+  transform-origin: 100% 50%;
 }
 
 /* ---------- Entradas ao rolar ---------- */
@@ -195,6 +205,12 @@ html {
       scale: 0 1;
     }
   }
+  @keyframes assentar {
+    from {
+      background-color: transparent;
+      border-color: transparent;
+    }
+  }
   @keyframes afastar {
     to {
       translate: 0 14%;
@@ -213,6 +229,12 @@ html {
     scale: 1;
     animation: progresso linear both;
     animation-timeline: scroll(root);
+  }
+  /* Sobre a capa, o cabeçalho é transparente e escurece logo que a página desce */
+  .topo:not(:has(.aberto)) {
+    animation: assentar linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 72px;
   }
   #inicio .ceu {
     animation:
@@ -233,6 +255,9 @@ html {
 
 /* Na impressão, tudo aparece */
 @media print {
+  .estrelas {
+    display: none;
+  }
   .com-animacao :is([data-surge], [data-surge-itens] > *) {
     opacity: 1 !important;
     translate: none !important;

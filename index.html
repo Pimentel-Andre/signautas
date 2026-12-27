@@ -21,12 +21,12 @@
     <meta property="og:title" content="SIGnautas: cursos de QGIS e geotecnologias" />
     <meta
       property="og:description"
-      content="O que os dados revelam sobre a Terra? Conheça o projeto, os fundadores e os cursos."
+      content="Entenda o mundo em cada camada. Conheça o projeto, os fundadores e os cursos."
     />
     <meta property="og:url" content="https://pimentel-andre.github.io/signautas/" />
     <meta
       property="og:image"
-      content="https://pimentel-andre.github.io/signautas/assets/img/compartilhar.jpg"
+      content="https://pimentel-andre.github.io/signautas/assets/img/compartilhar.jpg?v=3"
     />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -39,9 +39,9 @@
     <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
     <link rel="preload" href="assets/fontes/unbounded.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fontes/raleway.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="estilo.css?v=2" />
-    <link rel="stylesheet" href="animacoes.css?v=2" media="(prefers-reduced-motion: no-preference)" />
-    <script type="module" src="script.js?v=2"></script>
+    <link rel="stylesheet" href="estilo.css?v=3" />
+    <link rel="stylesheet" href="animacoes.css?v=3" media="(prefers-reduced-motion: no-preference)" />
+    <script type="module" src="script.js?v=3"></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -192,7 +192,6 @@
       <!-- Slide 1 -->
       <section class="capa" id="inicio" aria-labelledby="titulo-inicio">
         <img class="ceu" src="assets/img/terra.webp" alt="" width="1920" height="1080" fetchpriority="high" />
-        <img class="satelite" src="assets/img/satelite.svg" alt="" width="60" height="28" />
         <div class="miolo">
           <img
             class="logo"
@@ -202,8 +201,8 @@
             height="328"
           />
           <h1 id="titulo-inicio">SIGnautas</h1>
-          <p class="chamada">O que os dados <em>revelam</em> sobre a Terra?</p>
-          <p class="rotulo">Apresentação Institucional</p>
+          <p class="chamada">Entenda o mundo em <em>cada camada</em></p>
+          <p class="rotulo">Cursos e treinamentos em geotecnologias</p>
           <p class="acoes">
             <a class="botao" href="#cursos">Ver os cursos</a
             ><a class="botao vazado" href="#contato">Falar com a gente</a>
@@ -219,8 +218,8 @@
             <h2 data-surge id="titulo-quem-somos">Um projeto de ensino em <em>geotecnologias</em></h2>
             <div class="texto" data-surge-itens>
               <p>
-                O SIGnautas é um projeto criado por <strong>Isabelle Zanola</strong> e
-                <strong>Andre Pimentel</strong>, engenheiros agrícolas e ambientais formados pela
+                O SIGnautas é um projeto criado por <strong>Isabelle&nbsp;Zanola</strong> e
+                <strong>Andre&nbsp;Pimentel</strong>, engenheiros agrícolas e ambientais formados pela
                 <strong>Universidade Federal Fluminense (UFF)</strong>.
               </p>
               <p>
@@ -234,20 +233,17 @@
               </p>
             </div>
           </div>
-          <figure class="globo" data-surge>
-            <div class="globo-palco">
-              <img
-                src="assets/img/globo.webp"
-                srcset="assets/img/globo-480.webp 480w, assets/img/globo.webp 960w"
-                sizes="(max-width: 820px) 380px, 36vw"
-                alt="Globo terrestre com o Brasil em destaque"
-                width="960"
-                height="960"
-                loading="lazy"
-              />
-            </div>
-            <figcaption>Arraste para girar o globo</figcaption>
-          </figure>
+          <div class="globo" data-surge>
+            <img
+              src="assets/img/globo.webp"
+              srcset="assets/img/globo-480.webp 480w, assets/img/globo.webp 960w"
+              sizes="(max-width: 820px) 380px, 38vw"
+              alt="Globo terrestre com o Brasil em destaque"
+              width="960"
+              height="960"
+              loading="lazy"
+            />
+          </div>
         </div>
       </section>
 
@@ -584,20 +580,32 @@
           <p class="aviso" role="status"></p>
           <ul class="canais" data-surge-itens>
             <li>
-              <a data-whatsapp href="https://wa.me/5521965784291" target="_blank" rel="noopener"
+              <a
+                class="whatsapp"
+                data-whatsapp
+                href="https://wa.me/5521965784291"
+                target="_blank"
+                rel="noopener"
                 ><span>Isabelle Zanola | WhatsApp</span>(21) 96578-4291</a
               >
             </li>
             <li>
-              <a data-whatsapp href="https://wa.me/5521972600097" target="_blank" rel="noopener"
+              <a
+                class="whatsapp"
+                data-whatsapp
+                href="https://wa.me/5521972600097"
+                target="_blank"
+                rel="noopener"
                 ><span>Andre Pimentel | WhatsApp</span>(21) 97260-0097</a
               >
             </li>
             <li>
-              <a href="mailto:contatosignautas@gmail.com"><span>E-mail</span>contatosignautas@gmail.com</a>
+              <a class="email" href="mailto:contatosignautas@gmail.com"
+                ><span>E-mail</span>contatosignautas@gmail.com</a
+              >
             </li>
             <li>
-              <a href="https://www.instagram.com/signautas/" target="_blank" rel="noopener"
+              <a class="instagram" href="https://www.instagram.com/signautas/" target="_blank" rel="noopener"
                 ><span>Instagram</span>@signautas</a
               >
             </li>

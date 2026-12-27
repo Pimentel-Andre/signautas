@@ -1,4 +1,4 @@
-const menosMovimento = matchMedia('(prefers-reduced-motion: reduce)');
+const menosMovimento = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- Menu no celular ---------- */
 
@@ -81,25 +81,30 @@ for (const item of itensQueSurgem) observadorDeEntrada.observe(item);
 // O CSS só esconde os itens depois desta classe: sem JavaScript, tudo fica visível
 document.documentElement.classList.add('com-animacao');
 
-/* ---------- Globo interativo, carregado só quando está perto da tela ---------- */
+/* ---------- Céu da capa e globo que gira com a rolagem ---------- */
 
-const palcoDoGlobo = document.querySelector('.globo-palco');
+const globo = document.querySelector('.globo');
 
+// O globo só é carregado quando está perto da tela
 const observadorDoGlobo = new IntersectionObserver(
-  async ([entrada]) => {
-    if (!entrada.isIntersecting) return;
+  async ([{ isIntersecting }]) => {
+    if (!isIntersecting) return;
     observadorDoGlobo.disconnect();
     try {
-      const { iniciarGlobo } = await import('./globo.js?v=2');
-      await iniciarGlobo(palcoDoGlobo, { menosMovimento });
+      const { iniciarGlobo } = await import('./globo.js?v=3');
+      await iniciarGlobo(globo);
     } catch (erro) {
       // A imagem estática continua no lugar
-      console.warn('Globo interativo indisponível:', erro);
+      console.warn('Globo giratório indisponível:', erro);
     }
   },
   { rootMargin: '400px 0px' },
 );
-observadorDoGlobo.observe(palcoDoGlobo);
+
+if (!menosMovimento) {
+  observadorDoGlobo.observe(globo);
+  import('./ceu.js?v=3').then(({ animarCeu }) => animarCeu(document.querySelector('#inicio')));
+}
 
 /* ---------- WhatsApp com a mensagem pronta ---------- */
 
